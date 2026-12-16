@@ -5,7 +5,7 @@
 
 export type TourMode = {
   name: string;
-  price: string;
+
   summary: string;
   includes: string[];
   excludes: string[];
@@ -16,8 +16,8 @@ export type Tour = {
   title: string;
   duration: string;
   location: string;
-  price: string;
-  priceNote?: string;
+
+
   experienceType?: string;
   shortDescription: string;
   heroDescription: string;
@@ -43,8 +43,8 @@ export const tours: Tour[] = [
       "Full Day Casa de los Pitufos, Bosque de Piedras, Catarata Pumachaca y Chicha Ccasa",
     duration: "Full day",
     location: "Abancay y Pampachiri, Apurímac",
-    price: "Desde S/ 150 por persona",
-    priceNote: "Compartido desde S/ 150 por persona. Privados desde S/ 550 por grupo.",
+
+
     experienceType: "Naturaleza, aventura ligera, fotografía y cultura local",
     shortDescription:
       "Vive un full day desde Abancay hacia Pampachiri y descubre la Casa de los Pitufos, el Bosque de Piedras, la Catarata Pumachaca y Chicha Ccasa en una sola experiencia.",
@@ -99,7 +99,7 @@ export const tours: Tour[] = [
     modes: [
       {
         name: "Tour basico compartido",
-        price: "S/ 150 por persona",
+
         summary: "Salida confirmada con minimo 6 pasajeros.",
         includes: [
           "Movilidad compartida ida y vuelta desde Abancay",
@@ -115,7 +115,7 @@ export const tours: Tour[] = [
       },
       {
         name: "Tour privado estandar",
-        price: "S/ 550 por grupo",
+
         summary: "Para 1 a 3 personas.",
         includes: [
           "Movilidad privada ida y vuelta desde Abancay",
@@ -132,8 +132,8 @@ export const tours: Tour[] = [
       },
       {
         name: "Tour privado desde 4 personas",
-        price: "S/ 150 por persona",
-        summary: "Total minimo: S/ 600.",
+
+        summary: "Salida privada para grupos desde 4 personas, bajo coordinación previa.",
         includes: [
           "Movilidad privada ida y vuelta desde Abancay",
           "Conductor orientador",
@@ -149,7 +149,7 @@ export const tours: Tour[] = [
       },
       {
         name: "Tour completo con guia",
-        price: "Desde S/ 750 por grupo",
+
         summary:
           "Incluye movilidad privada ida y vuelta desde Abancay, guia dedicado, entradas y acompanamiento completo.",
         includes: [
@@ -164,7 +164,7 @@ export const tours: Tour[] = [
       },
       {
         name: "Experiencia privada personalizada",
-        price: "Desde S/ 850 por grupo",
+
         summary: "Disponible bajo coordinación previa.",
         includes: [
           "Movilidad privada ida y vuelta desde Abancay",
@@ -186,7 +186,7 @@ export const tours: Tour[] = [
       "/tours/casa-pitufos-bosque-piedras-pumachaca-chicha-ccasa/chichaccasa.jpg",
     ],
     whatsappText:
-      "Hola. Te comparto las modalidades para el tour Casa de los Pitufos + Bosque de Piedras + Catarata Pumachaca + Chicha Ccasa:%0A%0A- Tour basico compartido: S/ 150 por persona. Salida confirmada con minimo 6 pasajeros. Incluye movilidad compartida ida y vuelta desde Abancay y conductor orientador. Entradas no incluidas.%0A%0A- Tour privado estandar: S/ 550 por grupo. Para 1 a 3 personas. Incluye movilidad privada ida y vuelta desde Abancay, conductor orientador y paradas principales. Entradas no incluidas.%0A%0A- Tour privado desde 4 personas: S/ 150 por persona. Total minimo: S/ 600. Incluye movilidad privada ida y vuelta desde Abancay y conductor orientador. Entradas no incluidas.%0A%0A- Tour completo con guia: desde S/ 750 por grupo. Incluye movilidad privada ida y vuelta desde Abancay, guia dedicado y entradas.%0A%0A- Experiencia privada personalizada: desde S/ 850 por grupo. Disponible bajo coordinación previa. Incluye guia, entradas, asistencia personalizada y horario mas flexible.%0A%0A- Salida desde Abancay%0A- Duración: full day%0A- No incluye alimentacion ni gastos personales.",
+      "Hola, quisiera información sobre este tour, sus modalidades y disponibilidad.",
     faq: [
       {
         question: "Desde donde inicia el tour?",
@@ -225,8 +225,8 @@ export const tours: Tour[] = [
     title: "Full Day Saywite, Cañón de Apurímac Capitán Rumi y Baños Termales de Cconoc",
     duration: "Full day",
     location: "Abancay y Curahuasi, Apurímac",
-    price: "Desde S/ 120 por persona",
-    priceNote: "Compartido desde S/ 120 por persona. Privados desde S/ 500 por grupo.",
+
+
     experienceType: "Historia, paisaje y descanso",
     shortDescription:
       "Disfruta un full day desde Abancay hacia Curahuasi que combina historia, paisaje y descanso con visitas a Saywite, Capitán Rumi y Baños Termales de Cconoc.",
@@ -293,7 +293,7 @@ export const tours: Tour[] = [
     modes: [
       {
         name: "Tour basico compartido",
-        price: "S/ 120 por persona",
+
         summary: "Salida confirmada con minimo 6 pasajeros.",
         includes: [
           "Movilidad compartida ida y vuelta desde Abancay",
@@ -310,7 +310,7 @@ export const tours: Tour[] = [
       },
       {
         name: "Tour privado estandar",
-        price: "S/ 500 por grupo",
+
         summary: "Para 1 a 3 personas.",
         includes: [
           "Movilidad privada ida y vuelta desde Abancay",
@@ -328,8 +328,8 @@ export const tours: Tour[] = [
       },
       {
         name: "Tour privado desde 4 personas",
-        price: "S/ 140 por persona",
-        summary: "Total minimo: S/ 560.",
+
+        summary: "Salida privada para grupos desde 4 personas, bajo coordinación previa.",
         includes: [
           "Movilidad privada ida y vuelta desde Abancay",
           "Conductor orientador",
@@ -346,7 +346,7 @@ export const tours: Tour[] = [
       },
       {
         name: "Tour completo con guia",
-        price: "Desde S/ 680 por grupo",
+
         summary:
           "Incluye movilidad privada ida y vuelta desde Abancay, guia dedicado, entradas basicas, explicación de los lugares visitados y acompanamiento completo.",
         includes: [
@@ -361,7 +361,7 @@ export const tours: Tour[] = [
       },
       {
         name: "Experiencia privada personalizada",
-        price: "Desde S/ 780 por grupo",
+
         summary: "Disponible bajo coordinación previa.",
         includes: [
           "Movilidad privada ida y vuelta desde Abancay",
@@ -382,7 +382,7 @@ export const tours: Tour[] = [
       "/tours/saywite-capitan-rumi-cconoc/cconoc-3.jpg",
     ],
     whatsappText:
-      "Hola. Te comparto las modalidades para el tour Full Day Saywite, Cañón de Apurímac Capitán Rumi y Baños Termales de Cconoc:%0A%0A- Tour basico compartido: S/ 120 por persona. Salida confirmada con minimo 6 pasajeros. Incluye movilidad compartida ida y vuelta desde Abancay y conductor orientador. Entradas no incluidas.%0A%0A- Tour privado estandar: S/ 500 por grupo. Para 1 a 3 personas. Incluye movilidad privada ida y vuelta desde Abancay, conductor orientador y paradas principales. Entradas no incluidas.%0A%0A- Tour privado desde 4 personas: S/ 140 por persona. Total minimo: S/ 560. Incluye movilidad privada ida y vuelta desde Abancay y conductor orientador. Entradas no incluidas.%0A%0A- Tour completo con guia: desde S/ 680 por grupo. Incluye movilidad privada ida y vuelta desde Abancay, guia dedicado y entradas basicas.%0A%0A- Experiencia privada personalizada: desde S/ 780 por grupo. Disponible bajo coordinación previa. Incluye guia, entradas basicas, asistencia personalizada y horario mas flexible.%0A%0A- Salida desde Abancay%0A- Duración: full day%0A- No incluye alimentacion ni gastos personales%0A- Llevar ropa de bano, sandalias y toalla para Cconoc.",
+      "Hola, quisiera información sobre este tour, sus modalidades y disponibilidad.",
     faq: [
       {
         question: "Desde donde inicia el tour?",
@@ -421,8 +421,8 @@ export const tours: Tour[] = [
     title: "Full Day Laguna Pacucha, Centro Arqueológico Sóndor y Plazas de Andahuaylas",
     duration: "Full day",
     location: "Abancay y Andahuaylas, Apurímac",
-    price: "Desde S/ 150 por persona",
-    priceNote: "Compartido desde S/ 150 por persona. Privados desde S/ 600 por grupo.",
+
+
     experienceType: "Naturaleza, historia, fotografía y cultura local",
     shortDescription:
       "Disfruta un full day desde Abancay hacia Andahuaylas visitando la Laguna Pacucha, el Centro Arqueológico Sóndor y las principales plazas de la ciudad.",
@@ -492,7 +492,7 @@ export const tours: Tour[] = [
     modes: [
       {
         name: "Tour basico compartido",
-        price: "S/ 150 por persona",
+
         summary: "Salida confirmada con minimo 6 pasajeros.",
         includes: [
           "Movilidad compartida ida y vuelta desde Abancay",
@@ -508,7 +508,7 @@ export const tours: Tour[] = [
       },
       {
         name: "Tour privado estandar",
-        price: "S/ 600 por grupo",
+
         summary: "Para 1 a 3 personas.",
         includes: [
           "Movilidad privada ida y vuelta desde Abancay",
@@ -525,8 +525,8 @@ export const tours: Tour[] = [
       },
       {
         name: "Tour privado desde 4 personas",
-        price: "S/ 160 por persona",
-        summary: "Total minimo: S/ 640.",
+
+        summary: "Salida privada para grupos desde 4 personas, bajo coordinación previa.",
         includes: [
           "Movilidad privada ida y vuelta desde Abancay",
           "Conductor orientador",
@@ -542,7 +542,7 @@ export const tours: Tour[] = [
       },
       {
         name: "Tour completo con guia",
-        price: "Desde S/ 800 por grupo",
+
         summary:
           "Incluye movilidad privada ida y vuelta desde Abancay, guia dedicado, entrada a Sóndor, explicación de los lugares visitados y acompanamiento completo.",
         includes: [
@@ -557,7 +557,7 @@ export const tours: Tour[] = [
       },
       {
         name: "Experiencia privada personalizada",
-        price: "Desde S/ 900 por grupo",
+
         summary: "Disponible bajo coordinación previa.",
         includes: [
           "Movilidad privada ida y vuelta desde Abancay",
@@ -579,7 +579,7 @@ export const tours: Tour[] = [
       "/tours/laguna-pacucha-sondor-andahuaylas/plaza de andahuaylas.jpeg",
     ],
     whatsappText:
-      "Hola. Te comparto las modalidades para el tour Full Day Laguna Pacucha, Centro Arqueológico Sóndor y Plazas de Andahuaylas:%0A%0A- Tour basico compartido: S/ 150 por persona. Salida confirmada con minimo 6 pasajeros. Incluye movilidad compartida ida y vuelta desde Abancay y conductor orientador. Entrada a Sóndor no incluida.%0A%0A- Tour privado estandar: S/ 600 por grupo. Para 1 a 3 personas. Incluye movilidad privada ida y vuelta desde Abancay, conductor orientador y paradas principales. Entrada a Sóndor no incluida.%0A%0A- Tour privado desde 4 personas: S/ 160 por persona. Total minimo: S/ 640. Incluye movilidad privada ida y vuelta desde Abancay y conductor orientador. Entrada a Sóndor no incluida.%0A%0A- Tour completo con guia: desde S/ 800 por grupo. Incluye movilidad privada ida y vuelta desde Abancay, guia dedicado y entrada a Sóndor.%0A%0A- Experiencia privada personalizada: desde S/ 900 por grupo. Disponible bajo coordinación previa. Incluye guia, entrada a Sóndor, asistencia personalizada y horario mas flexible.%0A%0A- Salida desde Abancay%0A- Duración: full day%0A- No incluye alimentacion ni gastos personales.",
+      "Hola, quisiera información sobre este tour, sus modalidades y disponibilidad.",
     faq: [
       {
         question: "Desde donde inicia el tour?",
@@ -623,8 +623,8 @@ export const tours: Tour[] = [
     title: "Full Day Santuario Nacional del Ampay",
     duration: "Full day",
     location: "Abancay y Santuario Nacional del Ampay",
-    price: "Precio por confirmar",
-    priceNote: "Disponible en modalidad basica o completa con guia. Precio final por confirmar.",
+
+
     experienceType: "Trekking, naturaleza y montana",
     shortDescription:
       "Vive una experiencia de trekking desde Abancay hacia el Santuario Nacional del Ampay, ideal para quienes buscan naturaleza, esfuerzo fisico moderado y paisajes de montana.",
@@ -691,7 +691,7 @@ export const tours: Tour[] = [
     modes: [
       {
         name: "Tour basico",
-        price: "Precio por confirmar",
+
         summary: "Incluye solo la logistica principal hasta la entrada del santuario.",
         includes: [
           "Movilidad ida y vuelta desde Abancay hasta la entrada del Santuario Nacional del Ampay",
@@ -709,7 +709,7 @@ export const tours: Tour[] = [
       },
       {
         name: "Tour completo con guia",
-        price: "Precio por confirmar",
+
         summary: "Incluye acompanamiento durante la caminata y asistencia general.",
         includes: [
           "Movilidad ida y vuelta desde Abancay hasta la entrada del Santuario Nacional del Ampay",

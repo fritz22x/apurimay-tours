@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "@/src/components/layout/SiteHeader";
 import { SiteFooter } from "@/src/components/layout/SiteFooter";
+import { AdventureGuide } from "@/src/components/AdventureGuide";
 import { absoluteUrl, getSiteUrl } from "@/src/lib/seo";
 import "./globals.css";
 
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: absoluteUrl(
-          "/tours/casa-pitufos-bosque-piedras-pumachaca-chicha-ccasa/turismo-casa-pitufos-apurimac-peru.jpg"
+          "/og-image.jpg"
         ),
         width: 1200,
         height: 630,
@@ -55,7 +56,7 @@ export const metadata: Metadata = {
       "Tours en Apurímac con naturaleza, cultura local y reserva directa por WhatsApp.",
     images: [
       absoluteUrl(
-        "/tours/casa-pitufos-bosque-piedras-pumachaca-chicha-ccasa/turismo-casa-pitufos-apurimac-peru.jpg"
+        "/og-image.jpg"
       ),
     ],
   },
@@ -73,9 +74,11 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body className="page-shell">
+        <a className="skip-link" href="#contenido">Ir al contenido</a>
         <SiteHeader />
-        {children}
+        <div id="contenido">{children}</div>
         <SiteFooter />
+        <AdventureGuide />
       </body>
     </html>
   );

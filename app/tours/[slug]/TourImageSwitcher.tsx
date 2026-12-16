@@ -39,7 +39,7 @@ export function TourImageSwitcher({
                 onClick={() => setActiveImage(image)}
                 className={`relative h-20 w-24 overflow-hidden rounded-[16px] border transition-all duration-200 sm:h-24 sm:w-32 ${
                   isActive
-                    ? "border-[#F97316] shadow-[0_12px_24px_rgba(249,115,22,0.18)]"
+                    ? "border-[#0961a8] shadow-[0_12px_24px_rgba(249,115,22,0.18)]"
                     : "border-[#dbe5ef] opacity-85 hover:opacity-100"
                 }`}
                 aria-label={`Ver imagen ${index + 1} de ${title}`}
@@ -54,7 +54,7 @@ export function TourImageSwitcher({
                 />
                 <span
                   className={`absolute inset-0 ${
-                    isActive ? "ring-2 ring-[#F97316] ring-inset" : "bg-black/8"
+                    isActive ? "ring-2 ring-[#0961a8] ring-inset" : "bg-black/8"
                   }`}
                 />
               </button>

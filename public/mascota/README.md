@@ -1,0 +1,3 @@
+Mascota generada con image_gen a partir del estilo 3D suave aprobado. Prompt: guía azul con sombrero y pantalón blanco, mochila, pañuelo andino y casita cónica de piedra; cuerpo completo, saludo, fondo transparente, sin texto ni interfaz. Conversión a WebP de 560 px con transparencia.
+
+Animación: image_gen generó cuatro poses de caminata del personaje con misma escala y una casita vacía por separado. Segunda edición para extraer fondo transparente de los cuatro fotogramas. Archivos pasos.webp y casita.webp. CSS alterna los cuatro pasos y desplaza el personaje en un recorrido corto, con pausa manual y respeto a prefers-reduced-motion.

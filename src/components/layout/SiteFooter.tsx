@@ -11,7 +11,7 @@ export function SiteFooter() {
   return (
     <footer
       id="footer-contacto"
-      className="mt-16 border-t-4 border-[#F97316] bg-[#0B2940] text-white"
+      className="mt-16 border-t-4 border-[#0961a8] bg-[#103954] text-white"
     >
       <div className="section-wrap px-1 py-12 sm:py-14">
         <div className="grid gap-10 lg:grid-cols-[1.15fr_0.9fr_1fr_0.85fr]">
@@ -85,7 +85,7 @@ export function SiteFooter() {
           <section className="space-y-4">
             <h2 className="font-heading text-[1.35rem] text-white">Ubicaci&oacute;n</h2>
             <div className="space-y-3 text-[15px] leading-7 text-white/80">
-              <p>{companyInfo.address}</p>
+              <p>{companyInfo.address}</p><p><a href={`mailto:${companyInfo.email}`}>{companyInfo.email}</a></p><p>RUC: {companyInfo.ruc}</p>
             </div>
           </section>
         </div>

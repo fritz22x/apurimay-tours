@@ -70,19 +70,19 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
     notFound();
   }
 
-  const whatsappLink = buildWhatsAppLink(tour.whatsappText);
+  const whatsappLink = buildWhatsAppLink(`Hola, me interesa ${tour.title}. Quisiera consultar disponibilidad y recibir una cotización.`);
 
   return (
-    <main className="pb-14 pt-4 text-[#1F2937] sm:pb-18 sm:pt-5">
+    <main className="pb-14 pt-4 text-[#193c36] sm:pb-18 sm:pt-5">
       <section className="section-wrap">
         <article className="grid gap-4 rounded-[32px] border border-[#e6ddd0] bg-[linear-gradient(180deg,#fffdf9_0%,#faf6ef_100%)] p-3 shadow-[0_20px_48px_rgba(15,23,42,0.06)] sm:p-4 lg:grid-cols-[1.28fr_0.72fr] lg:gap-5">
           <div className="overflow-hidden rounded-[26px] border border-[#e7dfd3] bg-[linear-gradient(180deg,#fffefd_0%,#fbf8f2_100%)] shadow-[0_12px_24px_rgba(15,23,42,0.05)]">
             <div className="space-y-4 border-b border-[#e5edf5] px-4 py-5 sm:px-5 sm:py-6 lg:px-6">
               <div className="space-y-3">
-                <h1 className="max-w-[44rem] text-[2rem] font-bold leading-[0.98] text-[#123B5D] sm:text-[2.8rem] lg:text-[3.15rem] [font-family:var(--font-sora)]">
+                <h1 className="max-w-[44rem] text-[2rem] font-bold leading-[0.98] text-[#123d5b] sm:text-[2.8rem] lg:text-[3.15rem] [font-family:var(--font-sora)]">
                   {tour.title}
                 </h1>
-                <p className="max-w-[42rem] text-[16px] leading-7 text-[#6B7280]">
+                <p className="max-w-[42rem] text-[16px] leading-7 text-[#536d80]">
                   {tour.heroDescription}
                 </p>
               </div>
@@ -94,17 +94,17 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
 
             <div className="space-y-5 border-t border-[#e5edf5] p-4 sm:space-y-6 sm:p-5 lg:p-6">
               <div className="flex flex-wrap gap-2 text-slate-600">
-                <span className="rounded-full bg-[#fff2e8] px-3 py-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#F97316]">
+                <span className="rounded-full bg-[#fff2e8] px-3 py-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0961a8]">
                   Tour destacado
                 </span>
-                <span className="rounded-full bg-[#F8FAFC] px-3 py-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#123B5D]">
+                <span className="rounded-full bg-[#F8FAFC] px-3 py-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#123d5b]">
                   {tour.duration}
                 </span>
-                <span className="rounded-full bg-[#F8FAFC] px-3 py-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#123B5D]">
+                <span className="rounded-full bg-[#F8FAFC] px-3 py-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#123d5b]">
                   {tour.location}
                 </span>
                 {tour.experienceType ? (
-                  <span className="rounded-full bg-[#F8FAFC] px-3 py-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#123B5D]">
+                  <span className="rounded-full bg-[#F8FAFC] px-3 py-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#123d5b]">
                     {tour.experienceType}
                   </span>
                 ) : null}
@@ -128,35 +128,26 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
 
               <div className="tone-neutral grid gap-3 rounded-[22px] p-4 sm:grid-cols-3 sm:gap-4">
                 <div className="space-y-1">
-                  <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#6B7280]">
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#536d80]">
                     Duración
                   </p>
-                  <p className="text-[15px] font-semibold text-[#123B5D]">{tour.duration}</p>
+                  <p className="text-[15px] font-semibold text-[#123d5b]">{tour.duration}</p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#6B7280]">
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#536d80]">
                     Ubicación
                   </p>
-                  <p className="text-[15px] font-semibold text-[#123B5D]">{tour.location}</p>
+                  <p className="text-[15px] font-semibold text-[#123d5b]">{tour.location}</p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#6B7280]">
-                    Precio
-                  </p>
-                  <p className="text-[1.35rem] font-bold leading-none text-[#F97316]">
-                    {tour.price}
-                  </p>
-                  {tour.priceNote ? (
-                    <p className="pt-1 text-[12px] leading-5 text-[#6B7280]">
-                      {tour.priceNote}
-                    </p>
-                  ) : null}
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#536d80]">Reserva</p>
+                  <a href={whatsappLink} target="_blank" rel="noreferrer" className="text-[15px] font-semibold text-[#0961a8] underline underline-offset-4">Solicitar cotización por WhatsApp</a>
                 </div>
               </div>
 
               {tour.modes?.length ? (
                 <section className="tone-warm rounded-[22px] p-5 sm:p-6">
-                  <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#F97316]">
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0961a8]">
                     Modalidades disponibles
                   </p>
                   <div className="mt-5 space-y-4">
@@ -167,38 +158,38 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
                       >
                         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                           <div>
-                            <h2 className="text-[16px] font-semibold text-[#123B5D]">
+                            <h2 className="text-[16px] font-semibold text-[#123d5b]">
                               {mode.name}
                             </h2>
-                            <p className="mt-1 text-sm leading-6 text-[#6B7280]">
+                            <p className="mt-1 text-sm leading-6 text-[#536d80]">
                               {mode.summary}
                             </p>
                           </div>
-                          <p className="text-[1rem] font-bold text-[#F97316]">{mode.price}</p>
+
                         </div>
 
                         <div className="mt-4 grid gap-4 lg:grid-cols-2">
                           <div>
-                            <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#123B5D]">
+                            <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#123d5b]">
                               Incluye
                             </p>
-                            <ul className="mt-3 space-y-2 text-sm leading-6 text-[#6B7280]">
+                            <ul className="mt-3 space-y-2 text-sm leading-6 text-[#536d80]">
                               {mode.includes.map((item) => (
                                 <li key={item} className="flex gap-2.5">
-                                  <span className="mt-2 h-2 w-2 rounded-full bg-[#F97316]" />
+                                  <span className="mt-2 h-2 w-2 rounded-full bg-[#0961a8]" />
                                   <span>{item}</span>
                                 </li>
                               ))}
                             </ul>
                           </div>
                           <div>
-                            <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#123B5D]">
+                            <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#123d5b]">
                               No incluye
                             </p>
-                            <ul className="mt-3 space-y-2 text-sm leading-6 text-[#6B7280]">
+                            <ul className="mt-3 space-y-2 text-sm leading-6 text-[#536d80]">
                               {mode.excludes.map((item) => (
                                 <li key={item} className="flex gap-2.5">
-                                  <span className="mt-2 h-2 w-2 rounded-full bg-[#123B5D]" />
+                                  <span className="mt-2 h-2 w-2 rounded-full bg-[#123d5b]" />
                                   <span>{item}</span>
                                 </li>
                               ))}
@@ -214,26 +205,26 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
               <section className="tone-neutral space-y-6 rounded-[22px] p-5 sm:p-6">
                 <div className="space-y-4">
                   <div className="space-y-1.5">
-                    <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#F97316]">
+                    <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0961a8]">
                       Descripción
                     </p>
-                    <h2 className="text-[1.9rem] font-bold leading-[1.08] text-[#123B5D] sm:text-[2.15rem]">
+                    <h2 className="text-[1.9rem] font-bold leading-[1.08] text-[#123d5b] sm:text-[2.15rem]">
                       {tour.title}
                     </h2>
                   </div>
-                  <div className="space-y-4 text-[16px] leading-8 text-[#6B7280]">
+                  <div className="space-y-4 text-[16px] leading-8 text-[#536d80]">
                     <p>{tour.description}</p>
                   </div>
                 </div>
 
                 <div className="border-t border-[#e5edf5] pt-5">
-                  <h2 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#F97316]">
+                  <h2 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0961a8]">
                     Por qué vale la pena visitarlo
                   </h2>
-                  <ul className="mt-4 space-y-3 text-sm leading-7 text-[#6B7280] sm:text-[15px]">
+                  <ul className="mt-4 space-y-3 text-sm leading-7 text-[#536d80] sm:text-[15px]">
                     {tour.highlights.map((item) => (
                       <li key={item} className="flex gap-3">
-                        <span className="mt-2 h-2 w-2 rounded-full bg-[#F97316]" />
+                        <span className="mt-2 h-2 w-2 rounded-full bg-[#0961a8]" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -241,13 +232,13 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
                 </div>
 
                 <div className="border-t border-[#e5edf5] pt-5">
-                  <h2 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#F97316]">
+                  <h2 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0961a8]">
                     Itinerario del tour
                   </h2>
-                  <ul className="mt-4 space-y-3 text-sm leading-7 text-[#6B7280] sm:text-[15px]">
+                  <ul className="mt-4 space-y-3 text-sm leading-7 text-[#536d80] sm:text-[15px]">
                     {tour.itinerary.map((item, index) => (
                       <li key={item} className="flex gap-3.5">
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#eef6fb] text-[13px] font-semibold text-[#123B5D]">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#eef6fb] text-[13px] font-semibold text-[#123d5b]">
                           {index + 1}
                         </span>
                         <span>{item}</span>
@@ -259,19 +250,19 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
                 <div className="border-t border-[#e5edf5] pt-5">
                   <div className="grid gap-4 lg:grid-cols-2">
                     <section className="rounded-[18px] bg-[linear-gradient(180deg,#fff8ee_0%,#fdf3e7_100%)] p-4">
-                      <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#F97316]">
+                      <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0961a8]">
                         Mejor época para ir
                       </p>
-                      <p className="mt-3 text-sm leading-7 text-[#6B7280] sm:text-[15px]">
+                      <p className="mt-3 text-sm leading-7 text-[#536d80] sm:text-[15px]">
                         {tour.bestSeason}
                       </p>
                     </section>
 
                     <section className="rounded-[18px] bg-[linear-gradient(180deg,#f7fafc_0%,#f1f6fb_100%)] p-4">
-                      <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#123B5D]">
+                      <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#123d5b]">
                         Punto de salida
                       </p>
-                      <p className="mt-3 text-sm leading-7 text-[#6B7280] sm:text-[15px]">
+                      <p className="mt-3 text-sm leading-7 text-[#536d80] sm:text-[15px]">
                         {tour.departurePoint}
                       </p>
                     </section>
@@ -283,13 +274,13 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
 
           <aside className="space-y-4">
             <section className="rounded-[26px] border border-[#e7dfd3] bg-white p-5 shadow-[0_12px_24px_rgba(15,23,42,0.05)] sm:p-6">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#F97316]">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0961a8]">
                 Incluye
               </p>
-              <ul className="mt-4 space-y-3 text-sm leading-7 text-[#6B7280] sm:text-[15px]">
+              <ul className="mt-4 space-y-3 text-sm leading-7 text-[#536d80] sm:text-[15px]">
                 {tour.includes.map((item) => (
                   <li key={item} className="flex gap-3">
-                    <span className="mt-2 h-2 w-2 rounded-full bg-[#F97316]" />
+                    <span className="mt-2 h-2 w-2 rounded-full bg-[#0961a8]" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -297,13 +288,13 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
             </section>
 
             <section className="rounded-[26px] border border-[#e7dfd3] bg-white p-5 shadow-[0_12px_24px_rgba(15,23,42,0.05)] sm:p-6">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#123B5D]">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#123d5b]">
                 No incluye
               </p>
-              <ul className="mt-4 space-y-3 text-sm leading-7 text-[#6B7280] sm:text-[15px]">
+              <ul className="mt-4 space-y-3 text-sm leading-7 text-[#536d80] sm:text-[15px]">
                 {tour.notIncluded.map((item) => (
                   <li key={item} className="flex gap-3">
-                    <span className="mt-2 h-2 w-2 rounded-full bg-[#123B5D]" />
+                    <span className="mt-2 h-2 w-2 rounded-full bg-[#123d5b]" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -311,13 +302,13 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
             </section>
 
             <section className="rounded-[26px] border border-[#e7dfd3] bg-white p-5 shadow-[0_12px_24px_rgba(15,23,42,0.05)] sm:p-6">
-              <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#F97316]">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0961a8]">
                 Recomendaciones
               </p>
-              <ul className="mt-4 space-y-3 text-sm leading-7 text-[#6B7280] sm:text-[15px]">
+              <ul className="mt-4 space-y-3 text-sm leading-7 text-[#536d80] sm:text-[15px]">
                 {tour.recommendations.map((item) => (
                   <li key={item} className="flex gap-3">
-                    <span className="mt-2 h-2 w-2 rounded-full bg-[#F97316]" />
+                    <span className="mt-2 h-2 w-2 rounded-full bg-[#0961a8]" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -326,13 +317,13 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
 
             {tour.observations?.length ? (
               <section className="rounded-[26px] border border-[#e7dfd3] bg-white p-5 shadow-[0_12px_24px_rgba(15,23,42,0.05)] sm:p-6">
-                <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#123B5D]">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#123d5b]">
                   Observaciones
                 </p>
-                <ul className="mt-4 space-y-3 text-sm leading-7 text-[#6B7280] sm:text-[15px]">
+                <ul className="mt-4 space-y-3 text-sm leading-7 text-[#536d80] sm:text-[15px]">
                   {tour.observations.map((item) => (
                     <li key={item} className="flex gap-3">
-                      <span className="mt-2 h-2 w-2 rounded-full bg-[#123B5D]" />
+                      <span className="mt-2 h-2 w-2 rounded-full bg-[#123d5b]" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -345,7 +336,7 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
 
       <section className="section-wrap mt-8">
         <div className="rounded-[28px] border border-[#e6ddd0] bg-white p-5 shadow-[0_12px_24px_rgba(15,23,42,0.05)] sm:p-6">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#F97316]">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0961a8]">
             Preguntas frecuentes
           </p>
           <div className="mt-4 grid gap-4 lg:grid-cols-2">
@@ -354,8 +345,8 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
                 key={item.question}
                 className="rounded-[18px] border border-[#e5edf5] bg-[#fcfdfd] p-4"
               >
-                <h2 className="text-[16px] font-semibold text-[#123B5D]">{item.question}</h2>
-                <p className="mt-2 text-sm leading-7 text-[#6B7280] sm:text-[15px]">
+                <h2 className="text-[16px] font-semibold text-[#123d5b]">{item.question}</h2>
+                <p className="mt-2 text-sm leading-7 text-[#536d80] sm:text-[15px]">
                   {item.answer}
                 </p>
               </article>

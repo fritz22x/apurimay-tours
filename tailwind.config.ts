@@ -8,11 +8,11 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        sand: "#f6efe4",
-        forest: "#1f4d3d",
-        canyon: "#9b5f2d",
-        sun: "#d28a2d",
-        mist: "#e3f0ef",
+        sand: "#f5f9fc",
+        forest: "#15517b",
+        canyon: "#a36b3c",
+        sun: "#d89944",
+        mist: "#eaf4fc",
       },
       boxShadow: {
         soft: "0 18px 40px rgba(21, 39, 33, 0.12)",
