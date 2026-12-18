@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { companyInfo } from "@/src/data/company";
-import { absoluteUrl } from "@/src/lib/seo";
+import { JsonLd } from "@/src/components/JsonLd";
+import { absoluteUrl, breadcrumbJsonLd, faqJsonLd, organizationId, pageMetadata } from "@/src/lib/seo";
 import { buildWhatsAppLink } from "@/src/lib/whatsapp";
 
 const description =
@@ -11,17 +12,14 @@ const description =
 const heroImage = "/taxi/portada.webp";
 const logo = "/taxi/logo-privado-vip.webp";
 
-export const metadata: Metadata = {
-  title: "Taxi Privado VIP en Apurímac 24 horas",
-  description,
-  alternates: { canonical: "/taxi-vip" },
-  openGraph: {
-    title: "Taxi Privado VIP en Apurímac | ApuRimay Tours",
-    description,
-    url: "/taxi-vip",
-    images: [{ url: absoluteUrl(heroImage), alt: "Taxi privado VIP en Apurímac" }],
-  },
-};
+export const metadata = pageMetadata({
+  title: "Taxi en Abancay a Cusco y aeropuertos 24 h",
+  description:
+    "Taxi privado en Abancay las 24 horas: viajes a Cusco, Andahuaylas y más provincias, y traslados al aeropuerto de Andahuaylas y Cusco. Pide por WhatsApp.",
+  path: "/taxi-vip",
+  image: "/og/taxi-vip.jpg",
+  imageAlt: "Taxi Privado VIP en una carretera de montaña",
+});
 
 const taxiLink = (message: string) => buildWhatsAppLink(message, companyInfo.taxiWhatsapp);
 const generalMessage = "Hola, quiero solicitar un Taxi Privado VIP.";
@@ -100,20 +98,29 @@ export default function TaxiVipPage() {
     name: "Taxi Privado VIP – ApuRimay Tours",
     url: absoluteUrl("/taxi-vip"),
     description,
-    hoursAvailable: "Mo-Su 00:00-23:59",
-    provider: { "@type": "TravelAgency", name: companyInfo.name, url: absoluteUrl("/") },
+    telephone: `+${companyInfo.taxiWhatsapp}`,
+    hoursAvailable: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: "00:00",
+      closes: "23:59",
+    },
+    image: absoluteUrl("/og/taxi-vip.jpg"),
+    provider: { "@id": organizationId },
     areaServed: ["Abancay", "Andahuaylas", "Chincheros", "Pampachiri", "Antabamba", "Cotabambas", "Cusco", "Apurímac"],
   };
 
   return (
     <main className="bg-[radial-gradient(ellipse_at_top,#2a2208_0%,#0d0d0d_45%,#0a0a0a_100%)] -mb-16 pb-28 text-white">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
+      <JsonLd data={structuredData} />
+      <JsonLd data={faqJsonLd(faqs.map((f) => ({ question: f.q, answer: f.a })))} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Taxi Privado VIP", path: "/taxi-vip" }])} />
 
       {/* Portada */}
       <section className="relative overflow-hidden bg-[#0b0b0b] lg:flex lg:min-h-[max(400px,23vw)] lg:items-center">
         <div className="absolute inset-0 hidden bg-[radial-gradient(24%_75%_at_14%_50%,rgba(245,197,24,0.13)_0%,transparent_100%)] lg:block" aria-hidden="true" />
         <div className="relative aspect-[786/312] w-full lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[calc(50%+110px)]">
-          <Image src={heroImage} alt="Auto y van de Taxi Privado VIP en una carretera de montaña al atardecer" fill priority sizes="(max-width: 1023px) 100vw, 64vw" className="object-cover object-[78%_center] lg:object-[96%_center] xl:object-[82%_center]" />
+          <Image src={heroImage} alt="Auto y van de Taxi Privado VIP en una carretera de montaña al atardecer" fill preload fetchPriority="high" sizes="(max-width: 1023px) 100vw, 64vw" className="object-cover object-[78%_center] lg:object-[96%_center] xl:object-[82%_center]" />
           <div className="absolute inset-0 bg-[linear-gradient(0deg,#0b0b0b_0%,transparent_22%)] lg:bg-[linear-gradient(90deg,#0b0b0b_0%,transparent_16%)]" />
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-y-0 left-0 h-full w-[14%]" aria-hidden="true">
             <defs><linearGradient id="taxi-arco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFE27A" /><stop offset="1" stopColor="#F5C518" stopOpacity="0" /></linearGradient></defs>
@@ -128,7 +135,7 @@ export default function TaxiVipPage() {
             </h1>
             <div className={`h-[3px] w-20 rounded-full ${gold}`} aria-hidden="true" />
             <p className="text-[1.3rem] italic text-white">Viaja cómodo, seguro y a tu ritmo.</p>
-            <p className="text-[16px] leading-7 text-white/80">Traslados urbanos, interprovinciales y al aeropuerto.</p>
+            <p className="text-[16px] leading-7 text-white/80">Taxi en Abancay, viajes interprovinciales y traslados al aeropuerto.</p>
             <div className="flex flex-wrap gap-3">
               <a href={whatsapp} target="_blank" rel="noreferrer" className="wa-btn">Reservar por WhatsApp</a>
               <a href="#destinos" className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#F5C518]/80 px-6 text-[15px] font-semibold text-[#F5C518] transition-colors hover:bg-[#F5C518] hover:text-black">Ver destinos</a>
@@ -231,6 +238,11 @@ export default function TaxiVipPage() {
           ))}
         </div>
       </section>
+
+      {/* Enlaces a tours y hoteles */}
+      <p className="mt-10 text-center text-[16px] leading-8 text-white/75">
+        ¿Vienes de visita? Mira nuestros <Link href="/tours" className="font-semibold text-[#F5C518] underline underline-offset-4">tours en Apurímac</Link> y los <Link href="/hoteles" className="font-semibold text-[#F5C518] underline underline-offset-4">hoteles en Abancay</Link> para completar tu viaje.
+      </p>
 
       {/* Llamado final */}
       <section className="mt-16 rounded-[28px] border border-[#F5C518]/50 bg-[#111] p-6 shadow-[0_0_40px_rgba(245,197,24,0.12)] sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-8">

@@ -1,22 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/src/lib/seo";
 import Link from "next/link";
 import { companyInfo } from "@/src/data/company";
 import { buildWhatsAppLink } from "@/src/lib/whatsapp";
 
-export const metadata: Metadata = {
-  title: "Sobre nosotros",
+export const metadata = pageMetadata({
+  title: "Agencia de tours en Abancay, Apurímac",
   description:
-    "Conoce ApuRimay Tours, operador local en Abancay enfocado en rutas claras, atención cercana y experiencias auténticas en Apurímac.",
-  alternates: {
-    canonical: "/sobre-nosotros",
-  },
-  openGraph: {
-    title: "Sobre nosotros | ApuRimay Tours",
-    description:
-      "Operador local en Abancay con tours en Apurímac, coordinación directa y experiencias auténticas.",
-    url: "/sobre-nosotros",
-  },
-};
+    "Conoce ApuRimay Tours, operador local de Abancay con rutas claras, atención cercana por WhatsApp y experiencias auténticas en Apurímac.",
+  path: "/sobre-nosotros",
+});
 
 const whatsappLink = buildWhatsAppLink(
   "Hola, quiero información sobre los tours disponibles en ApuRimay Tours."
@@ -110,9 +102,9 @@ export default function SobreNosotrosPage() {
               key={value.title}
               className="rounded-[24px] border border-[#dde6ee] bg-[linear-gradient(180deg,#fffdf9_0%,#f8fafc_100%)] p-5 shadow-sm sm:p-6"
             >
-              <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0961a8]">
+              <h2 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0961a8]">
                 {value.title}
-              </p>
+              </h2>
               <p className="mt-3 text-[15px] leading-7 text-[#5f6f7d]">{value.text}</p>
             </article>
           ))}

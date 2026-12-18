@@ -1,23 +1,15 @@
 import { ContactForm } from "@/src/components/ContactForm";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/src/lib/seo";
 import Link from "next/link";
 import { companyInfo } from "@/src/data/company";
 import { buildWhatsAppLink } from "@/src/lib/whatsapp";
 
-export const metadata: Metadata = {
-  title: "Contacto",
+export const metadata = pageMetadata({
+  title: "Contacto y reservas de tours en Abancay",
   description:
-    "Contacta a ApuRimay Tours por WhatsApp para consultar disponibilidad, modalidades y reservas de tours en Apurímac.",
-  alternates: {
-    canonical: "/contacto",
-  },
-  openGraph: {
-    title: "Contacto | ApuRimay Tours",
-    description:
-      "Escríbenos por WhatsApp para resolver dudas y coordinar tu reserva de tours en Apurímac.",
-    url: "/contacto",
-  },
-};
+    "Escríbenos por WhatsApp para consultar fechas, modalidades y reservas de tours, taxi privado y hoteles en Abancay y Apurímac.",
+  path: "/contacto",
+});
 
 const contactMessage =
   "Hola, quiero información sobre los tours disponibles en ApuRimay Tours.";

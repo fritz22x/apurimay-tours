@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { SiteHeader } from "@/src/components/layout/SiteHeader";
 import { SiteFooter } from "@/src/components/layout/SiteFooter";
 import { AdventureGuide } from "@/src/components/AdventureGuide";
-import { absoluteUrl, getSiteUrl } from "@/src/lib/seo";
+import { JsonLd } from "@/src/components/JsonLd";
+import { absoluteUrl, getSiteUrl, organizationJsonLd } from "@/src/lib/seo";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -13,9 +14,6 @@ export const metadata: Metadata = {
   },
   description:
     "Tours en Apurímac con salidas desde Abancay. Explora rutas de un día, experiencias culturales, naturaleza y reservas directas por WhatsApp.",
-  alternates: {
-    canonical: "/",
-  },
   icons: {
     icon: [
       {
@@ -72,8 +70,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
+    <html lang="es-PE">
       <body className="page-shell">
+        <JsonLd data={organizationJsonLd()} />
         <a className="skip-link" href="#contenido">Ir al contenido</a>
         <SiteHeader />
         <div id="contenido">{children}</div>

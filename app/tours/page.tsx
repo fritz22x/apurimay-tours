@@ -1,23 +1,18 @@
-import type { Metadata } from "next";
+import { JsonLd } from "@/src/components/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/src/lib/seo";
 import { ToursHeroCarousel } from "./ToursHeroCarousel";
 import { TourCard } from "@/src/components/tours/TourCard";
 import { tours } from "@/src/data/tours";
 import { buildWhatsAppLink } from "@/src/lib/whatsapp";
 
-export const metadata: Metadata = {
-  title: "Tours disponibles",
+export const metadata = pageMetadata({
+  title: "Tours full day en Apurímac desde Abancay",
   description:
-    "Explora tours en Apurímac: Pampachiri, Saywite, Cconoc, Pacucha, Sóndor y Santuario Nacional del Ampay.",
-  alternates: {
-    canonical: "/tours",
-  },
-  openGraph: {
-    title: "Tours en Apurímac | ApuRimay Tours",
-    description:
-      "Compara tours full day en Apurímac con rutas de naturaleza, cultura y aventura desde Abancay.",
-    url: "/tours",
-  },
-};
+    "Compara tours full day en Apurímac desde Abancay: Pampachiri, Saywite y Cconoc, Laguna Pacucha y Sóndor, y trekking en el Ampay.",
+  path: "/tours",
+  image: "/og/casa-pitufos-bosque-piedras-pumachaca-chicha-ccasa.jpg",
+  imageAlt: "Casa de los Pitufos en Pampachiri, Apurímac",
+});
 
 export default function ToursPage() {
   const whatsappLink = buildWhatsAppLink(
@@ -26,20 +21,21 @@ export default function ToursPage() {
 
   return (
     <main className="pb-18 pt-5 text-[#193c36] sm:pb-20 sm:pt-6">
+      <JsonLd data={breadcrumbJsonLd([{ name: "Tours", path: "/tours" }])} />
       <section className="section-wrap">
         <div className="relative overflow-hidden rounded-[32px] border border-[#dbe5ef] bg-[#103954] px-5 py-7 shadow-[0_18px_42px_rgba(11,41,64,0.16)] sm:px-7 sm:py-9 lg:px-9 lg:py-10">
           <ToursHeroCarousel />
 
           <div className="relative z-10 max-w-3xl space-y-4">
             <h1 className="max-w-[13ch] text-[3rem] font-bold leading-[1.01] text-white drop-shadow-[0_10px_24px_rgba(0,0,0,0.2)] sm:text-[3.45rem] lg:text-[3.85rem] [font-family:var(--tours-font-heading)]">
-              Explora Apurímac con experiencias auténticas y fáciles de reservar.
+              Tours en Apurímac desde Abancay, auténticos y fáciles de reservar.
             </h1>
 
             <a
               href={whatsappLink}
               target="_blank"
               rel="noreferrer"
-              className="wa-btn"
+              className="wa-btn"
             >
               Consultar por WhatsApp
             </a>

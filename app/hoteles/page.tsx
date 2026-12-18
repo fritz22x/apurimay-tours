@@ -1,32 +1,26 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { absoluteUrl } from "@/src/lib/seo";
+import { JsonLd } from "@/src/components/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/src/lib/seo";
 import { buildWhatsAppLink } from "@/src/lib/whatsapp";
-
-const description =
-  "Hoteles y hospedajes en Abancay, Andahuaylas y Apurímac. Te ayudamos a elegir y reservar tu alojamiento junto con tus tours y traslados. Consulta por WhatsApp.";
 
 // Fotos tomadas del diseño de referencia del cliente (ilustrativas). Reemplazar por fotos reales de hoteles cuando estén disponibles.
 const heroImage = "/hoteles/portada.webp";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Hoteles en Abancay y Apurímac",
-  description,
-  alternates: { canonical: "/hoteles" },
-  openGraph: {
-    title: "Hoteles en Abancay y Apurímac | ApuRimay Tours",
-    description,
-    url: "/hoteles",
-    images: [{ url: absoluteUrl(heroImage), alt: "Hoteles y hospedajes en Apurímac" }],
-  },
-};
+  description:
+    "Hoteles y hospedajes en Abancay, Andahuaylas y otros destinos de Apurímac. Te ayudamos a elegir según tu presupuesto. Consulta por WhatsApp.",
+  path: "/hoteles",
+  image: "/og/hoteles.jpg",
+  imageAlt: "Hospedaje rodeado de montañas",
+});
 
 const categories = [
-  { title: "Económico", image: "/hoteles/economico.webp", text: "Hospedajes limpios y bien ubicados para viajeros que buscan comodidad a buen precio." },
-  { title: "Turístico", image: "/hoteles/turistico.webp", text: "Hoteles con habitaciones privadas, desayuno y atención para familias y grupos." },
-  { title: "Superior", image: "/hoteles/superior.webp", text: "Hoteles de mayor categoría con más servicios, ideales para viajes de trabajo o descanso." },
-  { title: "Campestre", image: "/hoteles/campestre.webp", text: "Alojamientos rodeados de naturaleza para desconectarte y descansar fuera de la ciudad." },
+  { title: "Económico", image: "/hoteles/economico.webp", alt: "Habitación sencilla con cama doble y ventana a las montañas", text: "Hospedajes limpios y bien ubicados para viajeros que buscan comodidad a buen precio." },
+  { title: "Turístico", image: "/hoteles/turistico.webp", alt: "Habitación con dos camas, textiles andinos y balcón", text: "Hoteles con habitaciones privadas, desayuno y atención para familias y grupos." },
+  { title: "Superior", image: "/hoteles/superior.webp", alt: "Habitación amplia con cama grande y muro de piedra", text: "Hoteles de mayor categoría con más servicios, ideales para viajes de trabajo o descanso." },
+  { title: "Campestre", image: "/hoteles/campestre.webp", alt: "Casa de campo de piedra con jardín y montañas", text: "Alojamientos rodeados de naturaleza para desconectarte y descansar fuera de la ciudad." },
 ];
 
 const destinations = [
@@ -57,10 +51,11 @@ export default function HotelesPage() {
 
   return (
     <main className="-mb-16 bg-[#faf6ef] pb-20 text-[#193c36]">
+      <JsonLd data={breadcrumbJsonLd([{ name: "Hoteles", path: "/hoteles" }])} />
       {/* Portada dividida, de borde a borde */}
       <section className="relative overflow-hidden bg-[#0b3d45] md:min-h-[440px]">
         <div className="relative h-56 md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-[58%]">
-          <Image src={heroImage} alt="Hospedaje rodeado de montañas en Apurímac" fill priority sizes="(max-width: 767px) 100vw, 58vw" className="object-cover" />
+          <Image src={heroImage} alt="Hospedaje rodeado de montañas en Apurímac" fill preload fetchPriority="high" sizes="(max-width: 767px) 100vw, 58vw" className="object-cover" />
         </div>
         {/* Panel petróleo con filo dorado */}
         <div className="absolute inset-y-0 left-0 hidden w-[50%] bg-[#d9a520] [clip-path:polygon(0_0,100%_0,calc(100%-90px)_100%,0_100%)] md:block" aria-hidden="true" />
@@ -88,7 +83,7 @@ export default function HotelesPage() {
             {categories.map((c) => (
               <article key={c.title} className={`${card} flex flex-col overflow-hidden`}>
                 <div className="relative h-44">
-                  <Image src={c.image} alt="" fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw" className="object-cover" />
+                  <Image src={c.image} alt={c.alt} fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw" className="object-cover" />
                 </div>
                 <div className="flex flex-1 flex-col p-5">
                   <h3 className="text-[1.5rem] font-bold text-[#0b3d45]">{c.title}</h3>
@@ -129,8 +124,8 @@ export default function HotelesPage() {
               ))}
             </ul>
             <div className="mt-5 flex flex-wrap gap-5">
-              <Link href="/tours" className="text-[15px] font-semibold text-[#0e6b73] hover:underline">Ver tours →</Link>
-              <Link href="/taxi-vip" className="text-[15px] font-semibold text-[#0e6b73] hover:underline">Taxi Privado VIP →</Link>
+              <Link href="/tours" className="text-[15px] font-semibold text-[#0e6b73] hover:underline">Ver tours en Apurímac →</Link>
+              <Link href="/taxi-vip" className="text-[15px] font-semibold text-[#0e6b73] hover:underline">Taxi privado en Abancay →</Link>
             </div>
           </div>
           <div className="relative overflow-hidden rounded-[20px] bg-[#0b3d45] p-6 text-white shadow-[0_18px_42px_rgba(11,61,69,0.2)] sm:p-8">

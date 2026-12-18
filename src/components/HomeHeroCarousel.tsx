@@ -14,6 +14,13 @@ export function HomeHeroCarousel() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(true);
+  // Las demás fotos se descargan después de la primera, para que la portada aparezca rápido.
+  const [loadAll, setLoadAll] = useState(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setLoadAll(true), 3500);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -33,10 +40,10 @@ export function HomeHeroCarousel() {
 
   return <>
     <div className="hero-slides" aria-hidden="true">
-      {slides.map((slide, index) => <Image key={slide.src} src={slide.src} alt="" fill unoptimized priority={index === 0} loading={index === 0 ? undefined : "eager"} sizes="(max-width: 1200px) 100vw, 1160px" className={`hero-slide ${index === active ? "is-active" : ""}`} />)}
+      {slides.map((slide, index) => (index === 0 || loadAll) && <Image key={slide.src} src={slide.src} alt="" fill quality={85} preload={index === 0} loading={index === 0 ? undefined : "eager"} fetchPriority={index === 0 ? "high" : "low"} sizes="(max-width: 1200px) 100vw, 1160px" className={`hero-slide ${index === active ? "is-active" : ""}`} />)}
     </div>
     <div className="hero-carousel-controls" role="group" aria-label="Fotos de Apurímac">
-      <div className="hero-dots">{slides.map((slide, index) => <button key={slide.src} type="button" onClick={() => setActive(index)} aria-label={`Mostrar foto: ${slide.title}`} aria-pressed={index === active} className={index === active ? "is-active" : ""}><span /></button>)}</div>
+      <div className="hero-dots">{slides.map((slide, index) => <button key={slide.src} type="button" onClick={() => { setLoadAll(true); setActive(index); }} aria-label={`Mostrar foto: ${slide.title}`} aria-pressed={index === active} className={index === active ? "is-active" : ""}><span /></button>)}</div>
       {!reducedMotion && <button type="button" className="hero-pause" onClick={() => setPaused(value => !value)} aria-label={paused ? "Reanudar rotación de fotos" : "Pausar rotación de fotos"}>{paused ? "▶" : "Ⅱ"}</button>}
     </div>
     <span className="hero-caption" role="img" aria-label={slides[active].alt}>{slides[active].title} · Apurímac</span>

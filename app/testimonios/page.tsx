@@ -1,21 +1,20 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/src/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { tours } from "@/src/data/tours";
 import { buildWhatsAppLink } from "@/src/lib/whatsapp";
 
-export const metadata: Metadata = {
-  title: "Testimonios",
+export const metadata = pageMetadata({
+  title: "Experiencias de viajeros en Apurímac",
   description:
-    "Experiencias de viajeros que exploraron Apurímac con ApuRimay Tours. Comparte la tuya o pide referencias por WhatsApp.",
-  alternates: {
-    canonical: "/testimonios",
-  },
-};
+    "Conoce los lugares que visitan nuestros viajeros en Apurímac, comparte tu experiencia o pide referencias por WhatsApp antes de reservar.",
+  path: "/testimonios",
+});
 
 const moments = tours.map((tour) => ({
   slug: tour.slug,
   image: tour.images[0],
+  alt: tour.imageAlts[0],
   label: tour.title.replace(/^Full Day\s+/i, ""),
 }));
 
@@ -51,12 +50,12 @@ export default function TestimoniosPage() {
       </section>
 
       <section className="mt-8">
-        <p className="eyebrow">MOMENTOS EN RUTA</p>
+        <h2 className="eyebrow">MOMENTOS EN RUTA</h2>
         <div className="moments-grid">
           {moments.map((moment) => (
             <Link key={moment.slug} href={`/tours/${moment.slug}`}>
               <figure>
-                <Image src={moment.image} alt={moment.label} fill sizes="(max-width: 900px) 50vw, 25vw" className="object-cover" />
+                <Image src={moment.image} alt={moment.alt} fill sizes="(max-width: 900px) 50vw, 25vw" className="object-cover" />
                 <figcaption>{moment.label}</figcaption>
               </figure>
             </Link>
@@ -65,7 +64,7 @@ export default function TestimoniosPage() {
       </section>
 
       <section className="mt-8">
-        <p className="eyebrow">LO QUE CUIDAMOS EN CADA SALIDA</p>
+        <h2 className="eyebrow">LO QUE CUIDAMOS EN CADA SALIDA</h2>
         <div className="share-grid">
           <div>
             <h3>Información clara antes de salir</h3>

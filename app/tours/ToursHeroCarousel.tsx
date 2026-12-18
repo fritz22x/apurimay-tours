@@ -6,11 +6,11 @@ import { useEffect, useState } from "react";
 const heroImages = [
   {
     src: "/tours/casa-pitufos-bosque-piedras-pumachaca-chicha-ccasa/635230162_1571131990776649_7273609995846800541_n.jpg",
-    alt: "Paisaje turistico de Apurimac",
+    alt: "Viajeros al atardecer en un túnel de roca en Apurímac",
   },
   {
     src: "/tours/laguna-pacucha-sondor-andahuaylas/laguna pacucha-botes.jpg",
-    alt: "Laguna Pacucha en Apurimac",
+    alt: "Botes en la Laguna Pacucha, Apurímac",
   },
 ];
 
@@ -33,7 +33,8 @@ export function ToursHeroCarousel() {
           src={image.src}
           alt={image.alt}
           fill
-          priority={index === 0}
+          preload={index === 0}
+          fetchPriority={index === 0 ? "high" : undefined}
           className={`object-cover object-center transition-all duration-[1800ms] ease-in-out ${
             index === activeIndex ? "opacity-100" : "opacity-0"
           }`}

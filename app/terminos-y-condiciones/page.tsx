@@ -1,14 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/src/lib/seo";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Términos y condiciones",
   description:
-    "Consulta las condiciones generales de reserva, cambios y coordinación de tours en ApuRimay Tours.",
-  alternates: {
-    canonical: "/terminos-y-condiciones",
-  },
-};
+    "Condiciones de reserva, pagos, cambios y cancelaciones de los tours de ApuRimay Tours en Apurímac.",
+  path: "/terminos-y-condiciones",
+});
 
 export default function TerminosPage() {
   return (

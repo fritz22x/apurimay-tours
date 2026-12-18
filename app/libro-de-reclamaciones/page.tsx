@@ -1,15 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/src/lib/seo";
 import { ComplaintBookForm } from "@/src/components/ComplaintBookForm";
 import { companyInfo } from "@/src/data/company";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Libro de reclamaciones",
   description:
     "Libro de reclamaciones virtual de ApuRimay Tours. Registra tu reclamo o queja conforme al Código de Protección y Defensa del Consumidor.",
-  alternates: {
-    canonical: "/libro-de-reclamaciones",
-  },
-};
+  path: "/libro-de-reclamaciones",
+});
 
 export default function LibroDeReclamacionesPage() {
   return (

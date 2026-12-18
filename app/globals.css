@@ -490,3 +490,8 @@ body {
 @media(max-width:767px) { .header-whatsapp { display: none; } }
 .wa-btn-lg { min-height: 58px; padding: 15px 32px; font-size: 18px; gap: 12px; }
 .wa-btn-lg::before { width: 28px; height: 28px; }
+
+/* Contraste legible sobre la franja gris de la portada */
+.home-page .about-strip .eyebrow { color: #6b4900; }
+.home-page .about-strip > p:not(.eyebrow) { color: #3d5366; }
+.home-page .about-strip .text-link { color: #07508b; }
