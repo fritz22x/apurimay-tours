@@ -30,7 +30,7 @@ export default function LibroDeReclamacionesPage() {
         <p className="mt-4 text-[15px] leading-7 text-[#536d80]">
           Conforme al Código de Protección y Defensa del Consumidor, contamos con un
           Libro de Reclamaciones a tu disposición. Completa el formulario, genera tu
-          hoja y envíala por correo o WhatsApp. Guarda una copia para tu constancia.
+          hoja y envíala por WhatsApp. Guarda una copia para tu constancia.
         </p>
       </section>
       <section className="tone-neutral mt-6 rounded-[28px] p-6 sm:p-8">

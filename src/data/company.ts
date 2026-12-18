@@ -3,7 +3,6 @@ export const companyInfo = {
   legalName: "Fritz Johan Arone Barazorda",
   businessType: "Persona natural con negocio",
   ruc: "10717729116",
-  email: "info@apurimaytours.com",
   address: "Abancay, Apur\u00edmac, Per\u00fa",
   whatsappPrimary: "51916202086",
   taxiWhatsapp: "51941104166",

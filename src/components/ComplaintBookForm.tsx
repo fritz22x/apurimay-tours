@@ -59,13 +59,12 @@ export function ComplaintBookForm() {
   }
 
   if (sheet) {
-    const mailto = `mailto:${companyInfo.email}?subject=${encodeURIComponent(`Libro de reclamaciones ${sheet.code}`)}&body=${encodeURIComponent(sheet.text)}`;
     return (
       <div id="hoja-generada" className="complaint-sheet">
         <p className="eyebrow">HOJA DE RECLAMACIÓN GENERADA</p>
         <h2>N.° {sheet.code}</h2>
         <p className="form-note">
-          Envía tu hoja por correo o WhatsApp para registrarla y guarda una copia
+          Envía tu hoja por WhatsApp para registrarla y guarda una copia
           (imprímela o guárdala como PDF). Te responderemos en un plazo máximo de
           15 días hábiles.
         </p>
@@ -78,7 +77,6 @@ export function ComplaintBookForm() {
           ))}
         </dl>
         <div className="complaint-actions">
-          <a className="button-primary" href={mailto}>Enviar por correo</a>
           <a className="wa-btn" href={buildWhatsAppLink(sheet.text)} target="_blank" rel="noreferrer">Enviar por WhatsApp</a>
           <button type="button" className="button-soft" onClick={() => window.print()}>Imprimir o guardar PDF</button>
           <button type="button" className="button-soft" onClick={() => setSheet(null)}>Nueva hoja</button>

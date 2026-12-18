@@ -53,7 +53,7 @@ export default function HomePage() {
   const structuredData = {
     "@context": "https://schema.org", "@type": "TravelAgency",
     name: companyInfo.name, legalName: companyInfo.legalName, url: absoluteUrl("/"),
-    image: homeImage, email: companyInfo.email, telephone: companyInfo.salesPhones[0],
+    image: homeImage, telephone: companyInfo.salesPhones[0],
     address: { "@type": "PostalAddress", addressLocality: "Abancay", addressRegion: "Apurímac", addressCountry: "PE" },
     areaServed: ["Abancay", "Apurímac", "Perú"],
   };

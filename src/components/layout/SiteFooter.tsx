@@ -91,7 +91,7 @@ export function SiteFooter() {
           <section className="space-y-4">
             <h2 className="font-heading text-[1.35rem] text-white">Ubicaci&oacute;n</h2>
             <div className="space-y-3 text-[15px] leading-7 text-white/80">
-              <p>{companyInfo.address}</p><p><a href={`mailto:${companyInfo.email}`}>{companyInfo.email}</a></p><p>RUC: {companyInfo.ruc}</p>
+              <p>{companyInfo.address}</p><p>RUC: {companyInfo.ruc}</p>
             </div>
           </section>
         </div>
