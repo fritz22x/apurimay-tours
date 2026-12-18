@@ -1,4 +1,4 @@
-const DEFAULT_SITE_URL = "https://apurimaytours.com";
+const DEFAULT_SITE_URL = "https://apurimay.vip";
 
 export function getSiteUrl() {
   const value = process.env.NEXT_PUBLIC_SITE_URL ?? DEFAULT_SITE_URL;

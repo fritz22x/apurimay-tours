@@ -9,6 +9,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "",
     "/tours",
+    "/taxi-vip",
+    "/hoteles",
     "/contacto",
     "/sobre-nosotros",
     "/testimonios",

@@ -33,7 +33,7 @@ export function SiteFooter() {
                   href={whatsappLink}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1fbb59]"
+                  className="wa-btn"
                 >
                   WhatsApp
                 </a>
@@ -67,6 +67,12 @@ export function SiteFooter() {
             <ul className="space-y-3 text-[15px] leading-7 text-white/80">
               <li>
                 <Link href="/tours">Tours destacados</Link>
+              </li>
+              <li>
+                <Link href="/taxi-vip">Taxi Privado VIP</Link>
+              </li>
+              <li>
+                <Link href="/hoteles">Hoteles</Link>
               </li>
               <li>
                 <Link href="/sobre-nosotros">Sobre la empresa</Link>

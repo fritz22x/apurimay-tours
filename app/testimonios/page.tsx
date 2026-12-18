@@ -41,10 +41,10 @@ export default function TestimoniosPage() {
           experiencia.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <a className="button-primary" href={buildWhatsAppLink(shareMessage)} target="_blank" rel="noreferrer">
+          <a className="wa-btn" href={buildWhatsAppLink(shareMessage)} target="_blank" rel="noreferrer">
             Compartir mi experiencia
           </a>
-          <a className="button-soft" href={buildWhatsAppLink(referencesMessage)} target="_blank" rel="noreferrer">
+          <a className="wa-btn" href={buildWhatsAppLink(referencesMessage)} target="_blank" rel="noreferrer">
             Pedir referencias
           </a>
         </div>

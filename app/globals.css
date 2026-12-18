@@ -349,8 +349,6 @@ footer { background: #103954!important; border-top-width: 1px!important; border-
 .guide-options>a,.guide-options>button { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 1px solid #cddfec; border-radius: 13px; padding: 13px; background: #f4f9fd; font-size: 13px; font-weight: 650; color: #15517b; cursor: pointer; min-height: 46px; }
 .guide-options>a:hover,.guide-options>button:hover { background: #deeffb; }
 .guide-options>a>span:last-child,.guide-options>button>span:last-child { margin-left: auto; }
-.guide-options .guide-whatsapp { background: #0961a8; color: white; border-color: #0961a8; }
-.guide-options .guide-whatsapp:hover { background: #074b84; }
 .guide-prices { background: #eaf4fc; padding: 14px; border-radius: 12px; }
 .guide-prices strong { font-size: 16px; color: #0961a8; }
 .guide-prices p,.guide-prices small { display: block; font-size: 11px; line-height: 1.6; color: #536d80; margin-top: 6px; }
@@ -372,7 +370,7 @@ footer { background: #103954!important; border-top-width: 1px!important; border-
 .guide-walker { --step-width: 76px; --step-height: 101.33px; position: absolute; right: 0; bottom: 0; border: 0; padding: 0; background: transparent; cursor: pointer; width: var(--step-width); height: var(--step-height); animation: guide-stroll 18s linear infinite; z-index: 2; }
 .guide-walk-direction { display: block; width: 100%; height: 100%; animation: guide-turn 18s step-end infinite; }
 .guide-walk-sprite { display: block; width: 100%; height: 100%; background: url('/mascota/pasos.webp') 0 0 / 400% 100% no-repeat; animation: guide-steps .65s steps(4) infinite; filter: drop-shadow(0 3px 3px #153b5620); }
-.guide-motion-toggle { position: absolute; left: 0; bottom: 0; border: 1px solid #cddfec; background: #fffffff2; color: #0961a8; width: 30px; height: 30px; border-radius: 50%; font-size: 12px; cursor: pointer; }
+.guide-motion-toggle { position: absolute; right: 0; top: 36px; z-index: 1; border: 1px solid #cddfec; background: #fffffff2; color: #0961a8; width: 28px; height: 28px; border-radius: 50%; font-size: 11px; cursor: pointer; }
 .guide-walker:hover .guide-walk-sprite { filter: drop-shadow(0 0 5px #76c9f3); }
 .guide-motion-paused .guide-walker,.guide-motion-paused .guide-walk-direction,.guide-motion-paused .guide-walk-sprite { animation-play-state: paused; }
 @keyframes guide-steps { to { background-position-x: calc(var(--step-width) * -4); } }
@@ -431,3 +429,64 @@ body { background: #fcfdff; }
 .moments-grid figure { margin: 0; position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 16px; }
 .moments-grid figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 12px 10px; font-size: 12px; font-weight: 600; color: #fff; background: linear-gradient(0deg, #0a2944cc, transparent); }
 @media(max-width:900px) { .share-grid { grid-template-columns: 1fr; } .moments-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Acento dorado (conecta con Taxi Privado VIP) */
+:root { --brand-gold: #F5C518; --brand-gold-deep: #9a6a00; --brand-mist: #f2f7fb; }
+.home-page .eyebrow { color: var(--brand-gold-deep); display: inline-flex; align-items: center; gap: 10px; }
+.home-page .eyebrow::before { content: ""; width: 26px; height: 3px; border-radius: 3px; background: var(--brand-gold); flex: none; }
+.home-page .about-strip .eyebrow { justify-content: center; }
+.home-page .hero-copy .eyebrow { color: #ffe27a; }
+.duration-badge { background: var(--brand-gold); color: #1a1a1a; font-weight: 700; }
+.natural-tour-card { border-top: 3px solid transparent; }
+.natural-tour-card:hover { border-top-color: var(--brand-gold); }
+.card-actions .button-soft { background: transparent; color: var(--brand-blue); border: 1px solid #cfe0ec; }
+.card-actions .button-soft:hover { background: var(--brand-mist); border-color: var(--brand-blue); }
+.text-link:hover { text-decoration-color: var(--brand-gold); text-decoration-thickness: 2px; }
+.home-page .about-strip { border-top: 0; margin-top: 70px; background: var(--brand-mist); box-shadow: 0 0 0 100vmax var(--brand-mist); clip-path: inset(0 -100vmax); }
+.home-page .contact-panel { margin-top: 70px; background: linear-gradient(125deg,#d4e8f7 0%,#e9f3fb 60%,#f6faff 100%); border: 1px solid #c6dcec; box-shadow: 0 18px 40px #103a5414; }
+.home-page .contact-panel::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: linear-gradient(180deg,var(--brand-gold),#C9971C); }
+@media(max-width:767px) { .home-page .about-strip, .home-page .contact-panel { margin-top: 40px; } }
+
+/* Tema "blanco oscuro" (gris cálido) con textura de curvas de nivel */
+:root {
+  --page-bg: #e4e1da;
+  --brand-mist: #d9d5cc;
+  --topo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='520' viewBox='0 0 900 520'%3E%3Cg fill='none' stroke='%23103954' stroke-opacity='0.07' stroke-width='1'%3E%3Cpath d='M0 60C150 20 300 110 450 70S750 20 900 60'/%3E%3Cpath d='M0 95C150 55 300 145 450 105S750 55 900 95'/%3E%3Cpath d='M0 130C150 90 300 180 450 140S750 90 900 130'/%3E%3Cpath d='M0 225C150 185 310 265 460 230S760 180 900 225'/%3E%3Cpath d='M0 260C150 220 310 300 460 265S760 215 900 260'/%3E%3Cpath d='M0 295C150 255 310 335 460 300S760 250 900 295'/%3E%3Cpath d='M0 390C160 350 300 430 450 395S740 345 900 390'/%3E%3Cpath d='M0 425C160 385 300 465 450 430S740 380 900 425'/%3E%3Cpath d='M0 460C160 420 300 500 450 465S740 415 900 460'/%3E%3C/g%3E%3C/svg%3E");
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.22 0 0 0 0 0.18 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body {
+  background-color: var(--page-bg);
+  background-image:
+    var(--noise),
+    var(--topo),
+    radial-gradient(ellipse 70% 45% at 85% 0%, #efece6 0%, transparent 70%),
+    linear-gradient(180deg, #e7e4dd 0%, #dedad2 100%);
+  background-attachment: fixed;
+}
+.site-header { background: #ebe8e2eb; border-bottom-color: #cfc9be; }
+.home-page .about-strip { border-top: 0; background: #d8d3c9; box-shadow: 0 0 0 100vmax #d8d3c9; clip-path: inset(0 -100vmax); }
+.natural-tour-card { border-color: #d3cdc2; box-shadow: 0 10px 26px #3a2f1f14; }
+.home-page .contact-panel { background: linear-gradient(125deg,#f6f4ef 0%,#fbfaf7 100%); border: 1px solid #d3cdc2; box-shadow: 0 18px 40px #3a2f1f14; }
+.home-hero { box-shadow: 0 24px 60px #2a221626; }
+/* Portada: sombra neutra (sin tinte azul) solo para leer el texto */
+.home-hero .hero-shade { background: linear-gradient(90deg,#0000008c 0%,#00000059 30%,#0000001f 50%,transparent 62%), linear-gradient(0deg,#00000040,transparent 35%); }
+@media(max-width:767px) { .home-hero .hero-shade { background: linear-gradient(90deg,#0000008c,#00000033); } }
+.home-hero .hero-copy h1, .home-hero .hero-copy .hero-description { text-shadow: 0 2px 14px #00000080; }
+.home-hero { background: #3b3a36; }
+/* Menú: estilo de la referencia (petróleo + dorado) */
+.desktop-nav a[aria-current], .desktop-nav a:hover { color: #0b3d45; border-color: #d9a520; }
+
+/* Botón único de WhatsApp: verde con su logo */
+.wa-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 22px; border: 1px solid #ffffff40; border-radius: 999px; background: linear-gradient(135deg,#1a9a4b 0%,#0c7a3a 100%); color: #fff; font-size: 15px; font-weight: 650; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; box-shadow: 0 8px 20px #0c7a3a4d, inset 0 1px 0 #ffffff40; transition: transform .2s, box-shadow .2s, filter .2s; }
+.wa-btn::before { content: ""; flex: none; width: 22px; height: 22px; background: currentColor; -webkit-mask: url("/whatsapp.svg") center / contain no-repeat; mask: url("/whatsapp.svg") center / contain no-repeat; }
+.wa-btn:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 12px 26px #0c7a3a66, inset 0 1px 0 #ffffff40; }
+.wa-btn:focus-visible { outline: 3px solid #25d366; outline-offset: 3px; }
+.wa-btn-sm { min-height: 42px; padding: 9px 16px; font-size: 13.5px; gap: 8px; }
+.wa-btn-sm::before { width: 18px; height: 18px; }
+.card-actions .wa-btn { gap: 7px; font-size: 13px; padding: 11px 12px; }
+.card-actions .wa-btn::before { width: 18px; height: 18px; }
+.mobile-nav .wa-btn,.mobile-nav .wa-btn:hover { margin-top: 8px; border-radius: 999px; background: linear-gradient(135deg,#1a9a4b 0%,#0c7a3a 100%); color: #fff; }
+.guide-options .guide-whatsapp,.guide-options .guide-whatsapp:hover { justify-content: center; border-radius: 999px; background: linear-gradient(135deg,#1a9a4b 0%,#0c7a3a 100%); color: #fff; border-color: #ffffff40; }
+@media(max-width:767px) { .header-whatsapp { display: none; } }
+.wa-btn-lg { min-height: 58px; padding: 15px 32px; font-size: 18px; gap: 12px; }
+.wa-btn-lg::before { width: 28px; height: 28px; }

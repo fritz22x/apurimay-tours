@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTourBySlug, tours } from "@/src/data/tours";
 import { absoluteUrl } from "@/src/lib/seo";
@@ -114,16 +113,9 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
                 href={whatsappLink}
                 target="_blank"
                 rel="noreferrer"
-                className="block max-w-[760px] overflow-hidden rounded-[22px] transition-transform duration-200 hover:scale-[1.01]"
-                aria-label="Consultar por WhatsApp"
+                className="wa-btn wa-btn-lg"
               >
-                <Image
-                  src="/iconos y botones/btn-pitufo-grande-1.png"
-                  alt="Consultar por WhatsApp"
-                  width={960}
-                  height={240}
-                  className="h-[168px] w-full object-cover object-[center_45%] sm:h-[180px]"
-                />
+                Consultar por WhatsApp
               </a>
 
               <div className="tone-neutral grid gap-3 rounded-[22px] p-4 sm:grid-cols-3 sm:gap-4">
@@ -141,7 +133,7 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
                 </div>
                 <div className="space-y-1">
                   <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#536d80]">Reserva</p>
-                  <a href={whatsappLink} target="_blank" rel="noreferrer" className="text-[15px] font-semibold text-[#0961a8] underline underline-offset-4">Solicitar cotización por WhatsApp</a>
+                  <a href={whatsappLink} target="_blank" rel="noreferrer" className="wa-btn wa-btn-sm mt-1">Solicitar cotización</a>
                 </div>
               </div>
 

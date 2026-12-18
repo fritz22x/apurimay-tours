@@ -2,7 +2,7 @@ import { companyInfo } from "@/src/data/company";
 
 export function buildWhatsAppLink(
   message: string,
-  phone = companyInfo.whatsappPrimary
+  phone: string = companyInfo.whatsappPrimary
 ) {
   const params = new URLSearchParams({
     text: message,

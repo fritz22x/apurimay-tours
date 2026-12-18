@@ -39,10 +39,9 @@ export default function ToursPage() {
               href={whatsappLink}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex overflow-hidden rounded-[18px] transition-transform duration-200 hover:scale-[1.01] focus-visible:outline-none"
-              aria-label="Consultar por WhatsApp"
+              className="wa-btn"
             >
-              <span className="button-primary">Consultar por WhatsApp ↗</span>
+              Consultar por WhatsApp
             </a>
           </div>
         </div>

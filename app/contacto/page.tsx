@@ -67,7 +67,7 @@ export default function ContactoPage() {
               href={whatsappLink}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center rounded-[18px] bg-[#25D366] px-5 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-[#1fbb59]"
+              className="wa-btn"
             >
               Escribir por WhatsApp
             </a>

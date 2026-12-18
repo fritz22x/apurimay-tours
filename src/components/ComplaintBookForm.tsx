@@ -79,7 +79,7 @@ export function ComplaintBookForm() {
         </dl>
         <div className="complaint-actions">
           <a className="button-primary" href={mailto}>Enviar por correo</a>
-          <a className="button-soft" href={buildWhatsAppLink(sheet.text)} target="_blank" rel="noreferrer">Enviar por WhatsApp</a>
+          <a className="wa-btn" href={buildWhatsAppLink(sheet.text)} target="_blank" rel="noreferrer">Enviar por WhatsApp</a>
           <button type="button" className="button-soft" onClick={() => window.print()}>Imprimir o guardar PDF</button>
           <button type="button" className="button-soft" onClick={() => setSheet(null)}>Nueva hoja</button>
         </div>

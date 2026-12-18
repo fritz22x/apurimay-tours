@@ -18,7 +18,7 @@ export function ContactForm() {
     <div className="form-columns"><label>Tour de interés<select name="tour" defaultValue=""><option value="">Ayúdame a elegir</option>{tours.map(tour => <option key={tour.slug} value={tour.title}>{tour.title}</option>)}</select></label><label>Fecha tentativa<input name="date" type="date" /></label></div>
     <label>Mensaje<textarea name="message" rows={4} placeholder="Cuéntanos cuántas personas viajan y cómo podemos ayudarte…" required maxLength={2000} /></label>
     <p className="form-note">Tu consulta se prepara en WhatsApp. Allí podrás revisarla y enviarla a la agencia.</p>
-    <button className="button-primary" type="submit">Preparar consulta en WhatsApp <span aria-hidden="true">↗</span></button>
+    <button className="wa-btn" type="submit">Preparar consulta en WhatsApp</button>
     {preparedLink && <p role="status" className="form-note">Consulta preparada. Completa el envío en WhatsApp. <a href={preparedLink} target="_blank" rel="noreferrer">Abrir WhatsApp</a> si la ventana no se abrió.</p>}
   </form>;
 }
